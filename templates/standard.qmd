@@ -1,0 +1,20 @@
+---
+title: "Article title"
+date: 2026-01-01
+# categories: [Statistics, Books]
+# writing-type: Essay
+# description: "A short introduction for the homepage."
+# date-modified: 2026-01-15
+# toc: true
+---
+
+## Motivation
+
+## Discussion
+
+## Conclusions
+
+## References
+
+::: {#refs}
+:::

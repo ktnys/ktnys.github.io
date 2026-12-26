@@ -1,0 +1,5 @@
+---
+title: About
+---
+
+This notebook collects short observations, worked examples and longer arguments about mathematics, statistics and whatever else comes up along the way.

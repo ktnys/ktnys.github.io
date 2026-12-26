@@ -1,0 +1,12 @@
+<% let group, previousOrder = -Infinity;
+for (const post of items) {
+  const order = post["series-order"];
+  if (!Number.isFinite(order) || order <= previousOrder) {
+    throw new Error(post.path + ": use unique numeric series-order values and sort by series-order asc");
+  }
+  previousOrder = order;
+  if (post.group && post.group !== group) { %>
+<h3><%- post.group %></h3>
+<% } group = post.group; %>
+<p class="series-member"><a href="<%= post.path %>"><%- post.title %></a></p>
+<% } %>

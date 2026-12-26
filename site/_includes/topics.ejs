@@ -1,0 +1,11 @@
+<% if (!items.length) { %>
+<p>No posts have been published yet.</p>
+<% } else { %>
+<div class="list">
+<% for (const post of items) { %>
+<div class="topic-row" <%= metadataAttrs(post) %>>
+<span class="byline"><%= post.date %></span> <a href="<%= post.path %>"><%- post.title %></a>
+</div>
+<% } %>
+</div>
+<% } %>

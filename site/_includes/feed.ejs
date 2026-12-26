@@ -1,0 +1,18 @@
+<% if (!items.length) { %>
+<section class="empty-feed">
+  <h1>Notes on mathematics, statistics and other subjects</h1>
+  <p>No posts have been published yet.</p>
+</section>
+<% } else { %>
+<h1 class="visually-hidden">Recent posts</h1>
+<div class="list">
+<% for (const post of items) { %>
+<article class="entry" <%= metadataAttrs(post) %>>
+  <div class="byline"><%= post.date %><% for (const topic of post.categories || []) { %> · <a href="topics/index.html#category=<%= encodeURIComponent(topic) %>"><%- topic %></a><% } %><% if (post.series) { %> · <a href="series/<%- post.series %>/index.html">Series contents</a><% } %></div>
+  <h2><a href="<%= post.path %>"><%- post.title %></a></h2>
+  <div class="excerpt"><%= post.description || "" %></div>
+  <% if (!post.full) { %><a class="continue" href="<%= post.path %>" aria-label="Continue reading <%= post.title %>">Continue reading →</a><% } %>
+</article>
+<% } %>
+</div>
+<% } %>

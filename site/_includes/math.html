@@ -1,0 +1,28 @@
+<script>
+window.MathJax = {
+  tex: {
+    macros: {
+      E: "\\mathbb{E}", Prob: "\\mathbb{P}",
+      Var: "\\operatorname{Var}", Cov: "\\operatorname{Cov}",
+      N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", R: "\\mathbb{R}"
+    }
+  }
+};
+
+// Quarto emits clickable divs for collapsed callouts. Keep Bootstrap's
+// existing click handler and aria-expanded updates for keyboard users.
+document.addEventListener("DOMContentLoaded", () => {
+  for (const header of document.querySelectorAll(".callout-header[data-bs-toggle=collapse]")) {
+    if (header.tagName !== "DIV") continue;
+    header.tabIndex = 0;
+    header.setAttribute("role", "button");
+    header.removeAttribute("aria-label");
+    header.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        header.click();
+      }
+    });
+  }
+});
+</script>

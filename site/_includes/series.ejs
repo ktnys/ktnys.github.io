@@ -1,0 +1,9 @@
+<% if (!items.length) { %>
+<p>No series have been published yet.</p>
+<% } for (const series of items) { %>
+<section class="entry">
+<h2><a href="<%= series.path %>"><%- series.title %></a></h2>
+<% if (series.status) { %><p class="byline"><%- series.status %></p><% } %>
+<p><%= series.description %></p>
+</section>
+<% } %>

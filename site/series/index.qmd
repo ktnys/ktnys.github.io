@@ -1,0 +1,8 @@
+---
+title: Series
+search: false
+listing:
+  contents: "*/index.qmd"
+  sort: title asc
+  template: ../_includes/series.ejs
+---

@@ -1,0 +1,39 @@
+<script>
+(() => {
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const key = "reading-theme";
+  let choice = "system";
+  try { choice = localStorage.getItem(key) || choice; } catch {}
+  function apply() {
+    const dark = choice === "system" ? system.matches : choice === "dark";
+    document.documentElement.dataset.bsTheme = dark ? "dark" : "light";
+  }
+  apply();
+  system.addEventListener("change", apply);
+  document.addEventListener("DOMContentLoaded", () => {
+    const control = document.createElement("label");
+    control.className = "appearance";
+    control.innerHTML = `<i class="bi" aria-hidden="true"></i>
+      <select aria-label="Appearance">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>`;
+    const select = control.querySelector("select");
+    const icon = control.querySelector("i");
+    function reflect() {
+      select.value = choice;
+      icon.className = "bi bi-" + ({system:"circle-half", light:"sun", dark:"moon-stars"})[choice];
+      control.title = "Appearance (" + choice + ")";
+    }
+    select.onchange = () => {
+      choice = select.value;
+      try { localStorage.setItem(key, choice); } catch {}
+      reflect();
+      apply();
+    };
+    reflect();
+    document.querySelector("#quarto-search").before(control);
+  });
+})();
+</script>

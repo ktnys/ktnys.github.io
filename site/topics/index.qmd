@@ -1,0 +1,31 @@
+---
+title: Topics
+search: false
+listing:
+  contents: ../posts/*/index.qmd
+  sort: date desc
+  categories: true
+  template: ../_includes/topics.ejs
+  date-format: MMM D, YYYY
+---
+
+<nav id="topic-index" aria-label="Filter posts by topic"></nav>
+
+<script>
+// Quarto's default category sidebar disappears on narrow screens.
+const topics = document.querySelector("#topic-index");
+const categories = document.querySelector(".quarto-listing-category");
+if (categories && categories.children.length > 1) {
+  topics.append(categories);
+  for (const item of categories.children) {
+    item.tabIndex = 0;
+    item.setAttribute("role", "button");
+    item.onkeydown = event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        item.click();
+      }
+    };
+  }
+}
+</script>

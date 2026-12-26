@@ -1,0 +1,7 @@
+title-block-banner: false
+date-format: long
+bibliography: ../references.bib
+format:
+  html:
+    template-partials:
+      - ../_includes/title-block.html

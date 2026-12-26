@@ -1,0 +1,9 @@
+---
+title: Archive
+search: false
+listing:
+  contents: ../posts/*/index.qmd
+  sort: date desc
+  date-format: YYYY MMMM D
+  template: ../_includes/archive.ejs
+---

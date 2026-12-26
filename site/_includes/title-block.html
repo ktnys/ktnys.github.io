@@ -1,0 +1,20 @@
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">$title$</h1>
+$if(subtitle)$<p class="subtitle">$subtitle$</p>$endif$
+<div class="byline">
+$if(writing-type)$$writing-type$$endif$
+$if(series)$
+<nav class="series-nav" aria-label="Series navigation" data-series="$series$">
+<a href="../../series/$series$/index.html">Series contents</a>
+</nav>
+$endif$
+</div>
+$if(categories)$
+<div class="article-topics">
+$for(categories)$<a class="topic-link" href="../../topics/index.html#category=$categories$">$categories$</a>$endfor$
+</div>
+$endif$
+</div>
+$title-metadata.html()$
+</header>

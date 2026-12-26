@@ -1,0 +1,41 @@
+project:
+  type: website
+  output-dir: _site
+  post-render: _includes/series-nav.ts
+  render:
+    - index.qmd
+    - about/index.qmd
+    - archive/index.qmd
+    - topics/index.qmd
+    - series/index.qmd
+    - series/*/index.qmd
+    - posts/*/index.qmd
+
+website:
+  title: Personal Notes
+  search:
+    location: navbar
+    type: overlay
+    show-item-context: false
+  navbar:
+    pinned: false
+    collapse-below: md
+    left:
+      - {text: Home, href: index.qmd}
+      - {text: Archive, href: archive/index.qmd}
+      - {text: Topics, href: topics/index.qmd}
+      - {text: Series, href: series/index.qmd}
+      - {text: About, href: about/index.qmd}
+
+format:
+  html:
+    theme: default
+    css: assets/styles.css
+    html-math-method: mathjax
+    include-in-header:
+      - _includes/appearance.html
+      - _includes/math.html
+    toc: false
+    smooth-scroll: false
+    grid:
+      body-width: 760px

@@ -1,0 +1,18 @@
+<% if (!items.length) { %>
+<p>No posts have been published yet.</p>
+<% } else { %>
+<nav class="years" aria-label="Years">
+<% for (const year of new Set(items.map(p => p.date.slice(0,4)))) { %>
+<a href="#year-<%= year %>"><%= year %></a>
+<% } %>
+</nav>
+<% let previous = "";
+for (const post of items) {
+  const [year, month, day] = post.date.split(" ");
+  if (!previous.startsWith(year)) { %>
+<h2 id="year-<%= year %>"><%= year %></h2>
+<% } if (!previous.startsWith(year + " " + month)) { %>
+<h3><%= month %></h3>
+<% } previous = post.date; %>
+<div class="archive-row"><span><%= day %></span> <a href="<%= post.path %>"><%- post.title %></a></div>
+<% } } %>

@@ -1,0 +1,11 @@
+---
+pagetitle: Home
+search: false
+listing:
+  contents: posts/*/index.qmd
+  sort: "date desc"
+  page-size: 9
+  max-description-length: 500
+  date-format: MMMM D, YYYY
+  template: _includes/feed.ejs
+---

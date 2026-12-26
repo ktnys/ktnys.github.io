@@ -1,0 +1,42 @@
+# Local instructions, working notes and unpublished material
+/AGENTS.md
+/SPECIFICATION.md
+/AUTHORING.md
+/DEVELOPMENT.md
+/_private/
+/_drafts/
+/_preview/
+/_screenshots/
+/_test-output/
+
+# Quarto output and local configuration
+.quarto/
+/site/**/*-listing.json
+_site/
+*_cache/
+*_files/
+_environment.local
+_quarto-local.yml
+.Renviron
+.Rhistory
+.Rproj.user/
+.venv/
+__pycache__/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+/.secrets/
+*.pem
+*.key
+
+# Editors, temporary files and operating systems
+.vscode/
+.idea/
+*.swp
+*.tmp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

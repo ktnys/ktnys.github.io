@@ -1,0 +1,65 @@
+---
+title: "How far is a constant from a random variable?"
+date: 2026-01-01
+categories: [Probability]
+writing-type: Exposition
+description: "Which constant minimizes the expected squared error?"
+# series: probability
+# series-order: 20
+# group: Expectation
+---
+
+## Motivation
+
+If we have to predict a random quantity with a single number, how should we choose it? For background on expectation see @feller1968.
+
+## Assumptions
+
+Let $X$ be real with $\E[X^2]<\infty$ and write $\mu=\E[X]$.
+
+::: {#def-risk}
+The squared-error risk of a constant $a\in\R$ is $R(a)=\E[(X-a)^2]$.
+:::
+
+::: {#thm-mean}
+The unique minimizer of the risk in @def-risk is $\mu$.
+:::
+
+::: {.proof}
+Since $\E[X-\mu]=0$,
+$$
+\begin{aligned}
+R(a)&=\E[((X-\mu)+(\mu-a))^2]\\
+    &=\Var(X)+(\mu-a)^2.
+\end{aligned}
+$$ {#eq-risk}
+
+The last term in @eq-risk vanishes only at $a=\mu$.
+:::
+
+::: {#exm-coin}
+If $X$ takes values zero and one with equal probability, @thm-mean gives the prediction $1/2$.
+:::
+
+## Practice
+
+::: {#exr-coin}
+In @exm-coin, what is the minimum risk?
+:::
+
+::: {.callout-note collapse="true"}
+## Hint
+
+Use @eq-risk with $a=1/2$.
+:::
+
+::: {.callout-note collapse="true"}
+## Solution
+
+Both outcomes have squared error $(1/2)^2=1/4$, so the minimum risk is $1/4$.
+:::
+
+## References
+
+::: {#refs}
+:::
